@@ -2,6 +2,7 @@
 
 import { startTransition, useState } from 'react';
 import Link from 'next/link';
+import DownloadCounters from './DownloadCounters';
 import { siteConfig } from '../lib/config';
 
 interface TerminalBlock {
@@ -421,6 +422,8 @@ export default function QuickInstallSection() {
             ))}
           </div>
         </div>
+
+        <DownloadCounters />
 
         <div className="quick-install-surface mb-8 flex flex-col gap-4 rounded-xl px-5 py-4 md:flex-row md:items-center md:justify-between">
           <div>

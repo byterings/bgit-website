@@ -45,6 +45,11 @@ The site deploys as static files from `out/`.
 
 This works on Cloudflare Pages, Netlify, GitHub Pages, Vercel static output, or any other static host.
 
+The home page download counters read the public bgit repository feed at
+`download-stats.json` on `main` by default. Set `NEXT_PUBLIC_BGIT_DOWNLOAD_STATS_URL`
+before building if the feed is published elsewhere. The feed must allow browser
+requests from the site and return `cli` and `desktop` as nonnegative integer totals.
+
 ## Content and Maintenance
 
 Primary update surfaces:
