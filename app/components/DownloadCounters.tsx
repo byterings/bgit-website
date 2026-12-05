@@ -74,7 +74,11 @@ export default function DownloadCounters() {
         });
         if (!response.ok) throw new Error('Download statistics request failed');
 
-        const totals = parseTotals(await response.json());
+        const data: unknown = await response.json();
+        if (!data || typeof data !== 'object') throw new Error('Invalid download statistics');
+
+        const { cli_downloads, desktop_downloads } = data as Record<string, unknown>;
+        const totals = parseTotals({ cli: cli_downloads, desktop: desktop_downloads });
         if (!totals) throw new Error('Invalid download statistics');
         if (disposed) return;
 

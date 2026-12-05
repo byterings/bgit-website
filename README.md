@@ -48,7 +48,8 @@ This works on Cloudflare Pages, Netlify, GitHub Pages, Vercel static output, or 
 The home page download counters read the public bgit repository feed at
 `download-stats.json` on `main` by default. Set `NEXT_PUBLIC_BGIT_DOWNLOAD_STATS_URL`
 before building if the feed is published elsewhere. The feed must allow browser
-requests from the site and return `cli` and `desktop` as nonnegative integer totals.
+requests from the site and return `cli_downloads` and `desktop_downloads` as
+nonnegative integer totals.
 
 ## Content and Maintenance
 
