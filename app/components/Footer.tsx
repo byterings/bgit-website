@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import BrandLogo from './BrandLogo';
+import { CookieSettings } from './Analytics';
 import { siteConfig } from '../lib/config';
 
 export default function Footer() {
@@ -113,6 +114,10 @@ export default function Footer() {
             </a>
             .
           </p>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+            <Link href="/privacy/" className="transition hover:text-accent">Privacy policy</Link>
+            <CookieSettings className="cursor-pointer transition hover:text-accent" />
+          </div>
           <p className="text-xs">
             Current version: <span className="text-accent">v{siteConfig.version}</span>
           </p>

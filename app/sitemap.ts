@@ -13,6 +13,7 @@ const routeSource: Record<(typeof publicSiteRoutes)[number], string> = {
   "/commands/": "app/commands/page.tsx",
   "/changelog/": "app/changelog/page.tsx",
   "/support/": "app/support/page.tsx",
+  "/privacy/": "app/privacy/page.tsx",
   "/blog/": "app/blog/page.tsx",
   "/blog/multiple-github-accounts-one-computer/": "app/lib/blog.ts",
   "/blog/multiple-ssh-keys-for-git/": "app/lib/blog.ts",

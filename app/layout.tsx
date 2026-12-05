@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
+import Analytics from "./components/Analytics";
 import { siteConfig } from "./lib/config";
 import { createPageMetadata, metadataBase, organizationJsonLd, websiteJsonLd } from "./lib/seo";
 
@@ -51,6 +52,7 @@ export default function RootLayout({
         <Navigation />
         <main>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

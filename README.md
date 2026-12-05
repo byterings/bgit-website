@@ -51,6 +51,26 @@ before building if the feed is published elsewhere. The feed must allow browser
 requests from the site and return `cli_downloads` and `desktop_downloads` as
 nonnegative integer totals.
 
+## Analytics
+
+The site loads GTM container `GTM-MBLMJXSR` after analytics consent. The website
+pushes these custom events to `dataLayer`:
+
+| Event | Variables |
+| --- | --- |
+| `bgit_page_view` | `page_path`, `page_location` (without query or fragment) |
+| `cli_download_click`, `desktop_download_click` | `page_path`, `operating_system`, `package_format`, `file_name` |
+
+Configure matching Custom Event triggers and Data Layer Variables in GTM to send
+these events to the existing analytics destination. Map `bgit_page_view` to
+`page_view` and set `send_page_view` to `false` on the existing Google tag when
+publishing the custom page-view tag. Disable history-based page views and automatic
+file-download measurement in the stream when the equivalent custom tags take over.
+Keep analytics tags behind `analytics_storage` consent and turn off user-provided
+data capabilities in the existing Google tag. See
+[Google's page-view configuration](https://developers.google.com/analytics/devguides/collection/ga4/views?client_type=gtm)
+and [Google tag settings](https://support.google.com/analytics/answer/12131703?hl=en).
+
 ## Content and Maintenance
 
 Primary update surfaces:

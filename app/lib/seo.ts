@@ -40,6 +40,7 @@ export const publicSiteRoutes = [
   "/commands/",
   "/changelog/",
   "/support/",
+  "/privacy/",
   "/blog/",
   "/blog/multiple-github-accounts-one-computer/",
   "/blog/multiple-ssh-keys-for-git/",

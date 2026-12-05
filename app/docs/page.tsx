@@ -31,6 +31,24 @@ const desktopDownloads = [
   },
 ];
 
+const cliDownloads = {
+  linux: [['bgit-linux-amd64', 'x86-64'], ['bgit-linux-arm64', 'ARM64']],
+  macos: [['bgit-darwin-amd64', 'Intel'], ['bgit-darwin-arm64', 'Apple Silicon']],
+  windows: [['bgit-windows-amd64.exe', 'x86-64 (.exe)'], ['bgit-windows-arm64.exe', 'ARM64 (.exe)']],
+} as const;
+
+function CliDownloadLinks({ platform }: { platform: keyof typeof cliDownloads }) {
+  return (
+    <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      {cliDownloads[platform].map(([file, label]) => (
+        <a key={file} href={`${RELEASE_DOWNLOAD}/${file}`} className="text-[var(--accent)] underline underline-offset-4">
+          Download {label}
+        </a>
+      ))}
+    </p>
+  );
+}
+
 export default function DocsPage() {
   const [activeSection, setActiveSection] = useState("installation");
 
@@ -378,6 +396,7 @@ sudo mv bgit /usr/local/bin/`}</CodeBlock>
                     For ARM architecture (Raspberry Pi, etc.), use{" "}
                     <code>bgit-linux-arm64</code>
                   </p>
+                  <CliDownloadLinks platform="linux" />
                 </div>
 
                 {/* macOS */}
@@ -404,6 +423,7 @@ sudo mv bgit /usr/local/bin/`}</CodeBlock>
                   <CodeBlock>{`curl -L https://github.com/byterings/bgit/releases/latest/download/bgit-darwin-arm64 -o bgit
 chmod +x bgit
 sudo mv bgit /usr/local/bin/`}</CodeBlock>
+                  <CliDownloadLinks platform="macos" />
                 </div>
 
                 {/* Windows */}
@@ -422,6 +442,7 @@ sudo mv bgit /usr/local/bin/`}</CodeBlock>
                     Run this command in PowerShell:
                   </p>
                   <CodeBlock>{`irm https://raw.githubusercontent.com/byterings/bgit/main/install.ps1 | iex`}</CodeBlock>
+                  <CliDownloadLinks platform="windows" />
                 </div>
 
                 {/* Verify Installation */}
