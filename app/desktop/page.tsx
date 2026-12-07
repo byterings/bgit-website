@@ -4,15 +4,10 @@ import dynamic from 'next/dynamic';
 import JsonLd from '../components/JsonLd';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { siteConfig } from '../lib/config';
+import { desktopDownloads, releaseDownload } from '../lib/desktop-downloads';
 import { createBreadcrumbJsonLd, createPageMetadata } from '../lib/seo';
 
-const release = 'https://github.com/byterings/bgit/releases/latest/download';
 const DesktopPreview = dynamic(() => import('./DesktopPreview'), { loading: () => <div aria-hidden="true" className="min-h-[400px] animate-pulse rounded-xl bg-white/[.03]" /> });
-const downloads = [
-  { os: 'Windows', requirement: 'Windows 10 or 11 · 64-bit', file: 'bgit-desktop-windows-amd64-installer.exe', action: 'Download for Windows' },
-  { os: 'macOS', requirement: 'macOS 11+ · Intel and Apple Silicon', file: 'bgit-desktop-darwin-universal.dmg', action: 'Download for macOS' },
-  { os: 'Linux', requirement: 'Ubuntu 22.04+ / Debian 12+ · 64-bit', file: 'bgit-desktop-linux-amd64.deb', action: 'Download for Linux' },
-];
 
 export const metadata: Metadata = createPageMetadata({
   title: 'bgit Desktop Git Identity Manager',
@@ -57,14 +52,22 @@ export default function DesktopPage() {
         <div className="mx-auto max-w-[1160px]">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-300">Get started</p><h2 className="mt-2 text-2xl font-semibold tracking-[-.035em] text-white sm:text-3xl">Download for your computer.</h2></div><Link href="/docs/#desktop-app" className="text-sm text-slate-400 transition hover:text-violet-200">Read the install guide <span aria-hidden="true">→</span></Link></div>
           <div className="grid gap-3 md:grid-cols-3">
-            {downloads.map(({ os, requirement, file, action }) => (
-              <a key={os} href={`${release}/${file}`} className="group flex min-h-[120px] flex-col justify-between rounded-xl border border-white/[.09] bg-[#0d111b] p-5 transition hover:-translate-y-0.5 hover:border-violet-300/30 hover:bg-[#101522]">
-                <div className="flex items-start justify-between gap-3"><div><p className="text-sm font-semibold text-white">{os}</p><p className="mt-1.5 text-xs text-slate-400">{requirement}</p></div><span aria-hidden="true" className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-200">↗</span></div>
-                <span className="mt-5 text-xs font-medium text-violet-200">{action}</span>
-              </a>
+            {desktopDownloads.map(({ os, requirement, primary, alternative }) => (
+              <div key={os} className="flex min-h-[120px] flex-col items-start rounded-xl border border-white/[.09] bg-[#0d111b] p-5">
+                <h3 className="text-sm font-semibold text-white">{os}</h3>
+                <p className="mt-1.5 text-xs text-slate-400">{requirement}</p>
+                <a href={`${releaseDownload}/${primary.file}`} className="mt-5 text-sm font-semibold text-violet-200 hover:underline">
+                  Download {primary.label}{alternative && ' · Recommended'}
+                </a>
+                {alternative && (
+                  <a href={`${releaseDownload}/${alternative.file}`} className="mt-2 text-xs text-slate-300 underline underline-offset-4 hover:text-white">
+                    Download {alternative.label}
+                  </a>
+                )}
+              </div>
             ))}
           </div>
-          <p className="mt-4 text-xs leading-5 text-slate-500">Requires Git on your computer. Linux package installs Git and its desktop dependencies. <Link href="/docs/#desktop-app" className="text-slate-300 underline decoration-white/20 underline-offset-4 hover:text-white">Installation steps and requirements</Link>.</p>
+          <p className="mt-4 text-xs leading-5 text-slate-500">Requires Git on your computer. The Linux DEB package installs Git and the desktop dependencies. <Link href="/docs/#desktop-app" className="text-slate-300 underline decoration-white/20 underline-offset-4 hover:text-white">Installation steps and requirements</Link>.</p>
         </div>
       </section>
 

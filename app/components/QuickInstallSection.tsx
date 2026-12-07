@@ -4,6 +4,7 @@ import { startTransition, useState } from 'react';
 import Link from 'next/link';
 import DownloadCounters from './DownloadCounters';
 import { siteConfig } from '../lib/config';
+import { desktopDownloads, releaseDownload } from '../lib/desktop-downloads';
 
 interface TerminalBlock {
   label: string;
@@ -27,15 +28,6 @@ interface InstallTab {
   intro: string;
   cards: TerminalCardData[];
 }
-
-const RELEASE_DOWNLOAD = 'https://github.com/byterings/bgit/releases/latest/download';
-
-// The desktop app, for people who prefer not to use a terminal.
-const desktopDownloads = [
-  { label: 'Windows', file: 'bgit-desktop-windows-amd64-installer.exe' },
-  { label: 'macOS', file: 'bgit-desktop-darwin-universal.dmg' },
-  { label: 'Linux (.deb)', file: 'bgit-desktop-linux-amd64.deb' },
-];
 
 const quickInstallTabs: InstallTab[] = [
   {
@@ -439,14 +431,20 @@ export default function QuickInstallSection() {
               <Link href="/docs/#desktop-app" className="text-accent hover:underline" style={{ color: "var(--accent)" }}>Install guide</Link>
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            {desktopDownloads.map(({ label, file }) => (
-              <a
-                key={file}
-                href={`${RELEASE_DOWNLOAD}/${file}`}
-                className="rounded-full border border-gray-700 bg-[var(--card-bg)] px-4 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:border-accent/60 hover:text-accent">
-                {label}
-              </a>
+          <div className="flex shrink-0 flex-wrap gap-3 md:max-w-[55%]">
+            {desktopDownloads.map(({ os, primary, alternative }) => (
+              <div key={os} className="flex flex-col items-start gap-2">
+                <a
+                  href={`${releaseDownload}/${primary.file}`}
+                  className="rounded-full border border-gray-700 bg-[var(--card-bg)] px-4 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:border-accent/60 hover:text-accent">
+                  {os} ({primary.label}){alternative && ' · Recommended'}
+                </a>
+                {alternative && (
+                  <a href={`${releaseDownload}/${alternative.file}`} className="px-4 text-sm text-muted underline underline-offset-4 hover:text-accent">
+                    {os} {alternative.label}
+                  </a>
+                )}
+              </div>
             ))}
           </div>
         </div>

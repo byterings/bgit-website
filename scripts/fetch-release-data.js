@@ -131,9 +131,11 @@ function buildLlms(version) {
 
 ## Desktop App
 
-- Windows 10/11: https://github.com/byterings/bgit/releases/latest/download/bgit-desktop-windows-amd64-installer.exe
+- Windows 10/11 (MSI, recommended): https://github.com/byterings/bgit/releases/latest/download/bgit-desktop-windows-amd64.msi
+- Windows 10/11 (EXE installer): https://github.com/byterings/bgit/releases/latest/download/bgit-desktop-windows-amd64-installer.exe
 - macOS 11+ (Intel and Apple Silicon): https://github.com/byterings/bgit/releases/latest/download/bgit-desktop-darwin-universal.dmg
-- Ubuntu 22.04+ / Debian 12+: https://github.com/byterings/bgit/releases/latest/download/bgit-desktop-linux-amd64.deb
+- Ubuntu 22.04+ / Debian 12+ (DEB, recommended): https://github.com/byterings/bgit/releases/latest/download/bgit-desktop-linux-amd64.deb
+- Linux (AppImage): https://github.com/byterings/bgit/releases/latest/download/bgit-desktop-linux-amd64.AppImage
 - Install guide: https://bgitcli.com/docs/#desktop-app
 - Interactive preview: https://bgitcli.com/desktop/#preview
 

@@ -8,28 +8,7 @@ import Breadcrumbs from "../components/Breadcrumbs";
 import JsonLd from "../components/JsonLd";
 import { createBreadcrumbJsonLd } from "../lib/seo";
 import { docsSections as sections, faqItems } from "../lib/docs";
-
-const RELEASE_DOWNLOAD = "https://github.com/byterings/bgit/releases/latest/download";
-
-// Desktop app downloads. File names stay the same from release to release, so
-// these links always point at the newest version.
-const desktopDownloads = [
-  {
-    os: "Windows",
-    requirement: "Windows 10 or 11, 64-bit",
-    file: "bgit-desktop-windows-amd64-installer.exe",
-  },
-  {
-    os: "macOS",
-    requirement: "macOS 11 or later, Intel and Apple Silicon",
-    file: "bgit-desktop-darwin-universal.dmg",
-  },
-  {
-    os: "Linux",
-    requirement: "Ubuntu 22.04+, Debian 12+, 64-bit",
-    file: "bgit-desktop-linux-amd64.deb",
-  },
-];
+import { desktopDownloads, releaseDownload as RELEASE_DOWNLOAD } from "../lib/desktop-downloads";
 
 const cliDownloads = {
   linux: [['bgit-linux-amd64', 'x86-64'], ['bgit-linux-arm64', 'ARM64']],
@@ -253,43 +232,36 @@ export default function DocsPage() {
                   </div>
 
                   <div className="grid gap-4 md:grid-cols-3">
-                    {desktopDownloads.map(({ os, requirement, file }) => (
-                      <a
-                        key={os}
-                        href={`${RELEASE_DOWNLOAD}/${file}`}
-                        className="block rounded-lg border border-gray-800 bg-[#0d0d0d] p-5 transition hover:border-accent/60">
-                        <div className="text-lg font-semibold">{os}</div>
-                        <div className="text-sm text-muted">{requirement}</div>
-                        <div className="mt-3 break-all font-mono text-sm text-[var(--accent)]">
-                          {file}
-                        </div>
-                        <div className="mt-3 text-sm font-semibold">Download &darr;</div>
-                      </a>
+                    {desktopDownloads.map(({ os, requirement, primary, alternative }) => (
+                      <div key={os} className="flex flex-col items-start rounded-lg border border-gray-800 bg-[#0d0d0d] p-5">
+                        <p className="text-lg font-semibold">{os}</p>
+                        <p className="text-sm text-muted">{requirement}</p>
+                        <a href={`${RELEASE_DOWNLOAD}/${primary.file}`} className="mt-3 text-sm font-semibold text-[var(--accent)] hover:underline">
+                          Download {primary.label}{alternative && " · Recommended"}
+                        </a>
+                        {alternative && (
+                          <a href={`${RELEASE_DOWNLOAD}/${alternative.file}`} className="mt-2 text-sm text-muted underline underline-offset-4 hover:text-accent">
+                            Download {alternative.label}
+                          </a>
+                        )}
+                      </div>
                     ))}
                   </div>
 
                   <div className="docs-platform">
                     <h4 className="text-lg font-semibold mb-3 text-accent">Windows</h4>
                     <ol className="list-decimal space-y-2 pl-6 text-foreground/90">
-                      <li>Download and open <code>bgit-desktop-windows-amd64-installer.exe</code>.</li>
-                      <li>
-                        If Windows shows &ldquo;Windows protected your PC&rdquo;, choose{" "}
-                        <strong>More info</strong>, then <strong>Run anyway</strong>. This
-                        appears until releases are code signed.
-                      </li>
-                      <li>
-                        Allow the installer to make changes. It installs for all users
-                        into <code>C:\Program Files\ByteRings\bgit</code> and adds Start
-                        menu and desktop shortcuts.
-                      </li>
+                      <li>Download and open <code>bgit-desktop-windows-amd64.msi</code>.</li>
+                      <li>Follow the installer prompts.</li>
                       <li>Open <strong>bgit</strong> from the Start menu.</li>
                     </ol>
                     <p className="text-muted text-sm mt-3">
-                      The app uses Microsoft Edge WebView2, which Windows 10 and 11
-                      normally have; if it is missing the installer downloads it. No
-                      admin rights? <a className="text-accent hover:underline" style={{ color: "var(--accent)" }} href={`${RELEASE_DOWNLOAD}/bgit-desktop-windows-amd64.exe`}>bgit-desktop-windows-amd64.exe</a>{" "}
-                      is the same app without an installer. To update, run the newest
-                      installer. To uninstall: Settings, Apps, Installed apps, bgit.
+                      The MSI requires Microsoft Edge WebView2 Runtime. If it is missing,
+                      use the EXE installer, which downloads it during setup. You can also
+                      download the{" "}
+                      <a className="text-accent hover:underline" style={{ color: "var(--accent)" }} href={`${RELEASE_DOWNLOAD}/bgit-desktop-windows-amd64.exe`}>standalone EXE</a>{" "}
+                      to run bgit without an installer. To update an installed copy, run the newest
+                      installer. To uninstall, find bgit under Settings &rarr; Apps &rarr; Installed apps.
                     </p>
                   </div>
 
@@ -317,9 +289,9 @@ export default function DocsPage() {
                   <div className="docs-platform">
                     <h4 className="text-lg font-semibold mb-3 text-accent">Linux</h4>
                     <p className="text-muted mb-3 text-sm">
-                      <strong>Ubuntu 22.04+, Debian 12+, Linux Mint 21+</strong> and other
-                      Debian-based systems. <code>apt</code> also installs GTK, WebKitGTK,
-                      Git, and OpenSSH.
+                      The <strong>DEB package</strong> is recommended for Ubuntu 22.04+,
+                      Debian 12+, Linux Mint 21+, and compatible distributions. <code>apt</code>{" "}
+                      also installs GTK, WebKitGTK, Git, and OpenSSH.
                     </p>
                     <CodeBlock className="mb-3">{`curl -LO ${RELEASE_DOWNLOAD}/bgit-desktop-linux-amd64.deb
 sudo apt install ./bgit-desktop-linux-amd64.deb`}</CodeBlock>
@@ -330,18 +302,17 @@ sudo apt install ./bgit-desktop-linux-amd64.deb`}</CodeBlock>
                       <code>sudo apt remove bgit-desktop</code>.
                     </p>
                     <p className="text-muted mb-3 text-sm">
-                      <strong>Other distributions:</strong> install GTK 3 and WebKitGTK
-                      4.1, then run the program file.
+                      The <strong>AppImage</strong> is available for other x86-64 Linux
+                      distributions with WebKitGTK 4.1 and compatible system libraries.
                     </p>
                     <CodeBlock>{`# Fedora
 sudo dnf install gtk3 webkit2gtk4.1 git openssh-clients
 # Arch
 sudo pacman -S gtk3 webkit2gtk-4.1 git openssh
 
-curl -L ${RELEASE_DOWNLOAD}/bgit-desktop-linux-amd64 -o bgit-desktop
-chmod +x bgit-desktop
-mkdir -p ~/.local/bin && mv bgit-desktop ~/.local/bin/
-bgit-desktop`}</CodeBlock>
+curl -LO ${RELEASE_DOWNLOAD}/bgit-desktop-linux-amd64.AppImage
+chmod +x bgit-desktop-linux-amd64.AppImage
+./bgit-desktop-linux-amd64.AppImage`}</CodeBlock>
                   </div>
 
                   <div className="bg-[#0d0d0d] border border-gray-800 rounded-lg p-5">
